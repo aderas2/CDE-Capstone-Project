@@ -1,4 +1,13 @@
+
+"""
+config settings for the CDEBite data engineering platform.
+"""
+
 import os
+from dotenv import load_dotenv
+
+# Load variables from the project's .env file
+load_dotenv()
 
 # Env config
 ENVIRONMENT = os.getenv("ENVIRONMENT", "dev")
@@ -6,7 +15,7 @@ ENVIRONMENT = os.getenv("ENVIRONMENT", "dev")
 # AWS config
 AWS_REGION = os.getenv("AWS_REGION", "eu-central-1")
 
-# S3 config
+# Source data config
 S3_SOURCE_BUCKET = os.getenv(
     "S3_SOURCE_BUCKET",
     "cde-capstone-project"
@@ -19,6 +28,14 @@ S3_RAW_BUCKET = os.getenv(
 )
 
 S3_RAW_PREFIX = os.getenv("S3_RAW_PREFIX", "bronze")
+
+# PostgreSQL config
+SUPABASE_HOST = os.getenv("SUPABASE_HOST")
+SUPABASE_PORT = int(os.getenv("SUPABASE_PORT", "5432"))
+SUPABASE_DATABASE = os.getenv("SUPABASE_DATABASE", "postgres")
+SUPABASE_USER = os.getenv("SUPABASE_USER")
+SUPABASE_PASSWORD = os.getenv("SUPABASE_PASSWORD")
+SUPABASE_SSLMODE = os.getenv("SUPABASE_SSLMODE", "require")
 
 # Data extraction config
 LOOKBACK_HOURS = int(os.getenv("LOOKBACK_HOURS", "48"))
