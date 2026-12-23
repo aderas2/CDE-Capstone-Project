@@ -3,11 +3,12 @@ import boto3
 import logging
 
 from botocore.exceptions import ClientError
+from Ingestion_Task.config import settings
 
 logger = logging.getLogger(__name__)
 
-AWS_REGION = "eu-central-1"
-S3_BUCKET = "cde-capstone-project"
+AWS_REGION = settings.AWS_REGION
+S3_BUCKET = settings.S3_SOURCE_BUCKET
 
 
 def get_s3_client():

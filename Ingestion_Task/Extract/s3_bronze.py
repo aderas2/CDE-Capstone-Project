@@ -1,10 +1,12 @@
 
 import logging
+import json
 from pathlib import Path
 
 from Ingestion_Task.Data_Source_Connectors.s3 import (
     list_s3_objects,
     get_s3_client,
+    S3_BUCKET,
 )
 
 # Project directory
@@ -44,15 +46,44 @@ def extract_s3_dataset(prefix):
 
         local_path.parent.mkdir(parents=True, exist_ok=True)
 
-        # Skip files already downloaded with the same size
-        if local_path.exists() and local_path.stat().st_size == obj["Size"]:
-            logger.info("Already exists: %s", s3_key)
-            continue
+        # Use the remote ETag, size and modification timestamp to avoid
+        # skipping a changed object merely because its size is unchanged.
+        metadata_path = local_path.with_suffix(
+            local_path.suffix + ".s3meta.json"
+        )
+        remote_metadata = {
+            "etag": obj.get("ETag", "").strip('"'),
+            "size": obj["Size"],
+            "last_modified": (
+                obj["LastModified"].isoformat()
+                if obj.get("LastModified") else None
+            ),
+        }
+
+        if local_path.exists() and metadata_path.exists():
+            try:
+                saved_metadata = json.loads(
+                    metadata_path.read_text(encoding="utf-8")
+                )
+            except (OSError, json.JSONDecodeError):
+                saved_metadata = {}
+
+            if (
+                saved_metadata == remote_metadata
+                and local_path.stat().st_size == obj["Size"]
+            ):
+                logger.info("Unchanged: %s", s3_key)
+                continue
 
         s3_client.download_file(
-            "cde-capstone-project",
+            S3_BUCKET,
             s3_key,
             str(local_path),
+        )
+
+        metadata_path.write_text(
+            json.dumps(remote_metadata, indent=2),
+            encoding="utf-8",
         )
 
         downloaded += 1

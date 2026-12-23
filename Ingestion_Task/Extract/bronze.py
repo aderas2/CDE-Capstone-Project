@@ -11,7 +11,7 @@ from Ingestion_Task.Extract.superbase import extract_table
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # Bronze storage directory
-BRONZE_PATH = PROJECT_ROOT / "Data_Lake" / "Bronze" / "superbase"
+BRONZE_PATH = PROJECT_ROOT / "Data_Lake" / "Bronze" / "Superbase"
 
 # Source database schema
 SOURCE_SCHEMA = "cde_capstone_project"

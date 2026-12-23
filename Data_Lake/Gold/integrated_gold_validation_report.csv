@@ -1,0 +1,47 @@
+check,status,details
+dim_users availability,PASS,"2,000 records loaded"
+dim_users record count,PASS,"Actual: 2,000 | Expected: 2,000"
+dim_users primary key uniqueness,PASS,Unique: True | No nulls: True
+dim_restaurants availability,PASS,120 records loaded
+dim_restaurants record count,PASS,Actual: 120 | Expected: 120
+dim_restaurants primary key uniqueness,PASS,Unique: True | No nulls: True
+dim_couriers availability,PASS,150 records loaded
+dim_couriers record count,PASS,Actual: 150 | Expected: 150
+dim_couriers primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_orders availability,PASS,"15,500 records loaded"
+fact_orders record count,PASS,"Actual: 15,500 | Expected: 15,500"
+fact_orders primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_order_items availability,PASS,"38,754 records loaded"
+fact_order_items record count,PASS,"Actual: 38,754 | Expected: 38,754"
+fact_order_items primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_payments availability,PASS,"17,327 records loaded"
+fact_payments record count,PASS,"Actual: 17,327 | Expected: 17,327"
+fact_payments primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_app_events availability,PASS,"77,490 records loaded"
+fact_app_events record count,PASS,"Actual: 77,490 | Expected: 77,490"
+fact_app_events primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_driver_gps_pings availability,PASS,"79,241 records loaded"
+fact_driver_gps_pings record count,PASS,"Actual: 79,241 | Expected: 79,241"
+fact_driver_gps_pings primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_courier_shifts availability,PASS,"3,472 records loaded"
+fact_courier_shifts record count,PASS,"Actual: 3,472 | Expected: 3,472"
+fact_courier_shifts primary key uniqueness,PASS,Unique: True | No nulls: True
+dim_marketing_campaigns availability,PASS,5 records loaded
+dim_marketing_campaigns record count,PASS,Actual: 5 | Expected: 5
+dim_marketing_campaigns primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_restaurant_commission_contracts availability,PASS,240 records loaded
+fact_restaurant_commission_contracts record count,PASS,Actual: 240 | Expected: 240
+fact_restaurant_commission_contracts primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_support_refunds_disputes availability,PASS,662 records loaded
+fact_support_refunds_disputes record count,PASS,Actual: 662 | Expected: 662
+fact_support_refunds_disputes primary key uniqueness,PASS,Unique: True | No nulls: True
+fact_order_financials availability,PASS,"15,500 records loaded"
+fact_order_financials record count,PASS,"Actual: 15,500 | Expected: 15,500"
+fact_order_financials primary key uniqueness,PASS,Unique: True | No nulls: True
+Financial dataset required columns,PASS,Missing columns: []
+Successful payment reconciliation,PASS,Payment differences: 0
+Order value calculation,PASS,Calculation differences: 0
+Restaurant contract assignment,PASS,Missing contracts: 0
+Order-to-user relationship,PASS,Relationship check completed
+Order-to-restaurant relationship,PASS,Relationship check completed
+Order-to-courier relationship,PASS,Relationship check completed

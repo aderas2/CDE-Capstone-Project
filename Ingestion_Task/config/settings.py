@@ -4,10 +4,14 @@ config settings for the CDEBite data engineering platform.
 """
 
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
-# Load variables from the project's .env file
-load_dotenv()
+# Resolve the project root from this file, not the terminal working directory.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+# Load variables from the project's .env file.
+load_dotenv(PROJECT_ROOT / ".env", override=False)
 
 # Env config
 ENVIRONMENT = os.getenv("ENVIRONMENT", "dev")

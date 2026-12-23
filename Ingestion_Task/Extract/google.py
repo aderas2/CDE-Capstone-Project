@@ -26,23 +26,34 @@ logger = logging.getLogger(__name__)
 
 
 def extract_google_drive_files():
+    """Download every supported Excel workbook in the shared Drive folder."""
 
     drive_service = get_drive_service()
+    page_token = None
+    files = []
 
-    response = drive_service.files().list(
-        q=f"'{FOLDER_ID}' in parents and trashed=false",
-        fields="nextPageToken, files(id, name, mimeType)",
-        pageSize=100,
-        supportsAllDrives=True,
-        includeItemsFromAllDrives=True,
-    ).execute()
+    # Drive can paginate results; continue until every page is collected.
+    while True:
+        response = drive_service.files().list(
+            q=f"'{FOLDER_ID}' in parents and trashed=false",
+            fields="nextPageToken, files(id, name, mimeType, size, modifiedTime)",
+            pageSize=100,
+            pageToken=page_token,
+            supportsAllDrives=True,
+            includeItemsFromAllDrives=True,
+        ).execute()
 
-    files = response.get("files", [])
+        files.extend(response.get("files", []))
+        page_token = response.get("nextPageToken")
 
+        if not page_token:
+            break
+
+    BRONZE_PATH.mkdir(parents=True, exist_ok=True)
     downloaded = 0
+    skipped = 0
 
     for file in files:
-
         file_id = file["id"]
         file_name = file["name"]
         mime_type = file["mimeType"]
@@ -51,39 +62,42 @@ def extract_google_drive_files():
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         ):
             logger.info("Skipping unsupported file: %s", file_name)
+            skipped += 1
             continue
 
         local_path = BRONZE_PATH / file_name
 
-        BRONZE_PATH.mkdir(parents=True, exist_ok=True)
-
+        # Refresh each workbook on every run so same-size remote edits are
+        # not silently missed. A later production enhancement can use Drive
+        # modifiedTime plus a local manifest for change-based downloads.
         request = drive_service.files().get_media(
             fileId=file_id,
             supportsAllDrives=True,
         )
 
         from googleapiclient.http import MediaIoBaseDownload
-        import io
 
         with open(local_path, "wb") as output_file:
-            downloader = MediaIoBaseDownload(
-                output_file,
-                request,
-            )
-
+            downloader = MediaIoBaseDownload(output_file, request)
             done = False
 
             while not done:
                 status, done = downloader.next_chunk()
 
         downloaded += 1
-
         logger.info("Downloaded: %s", file_name)
 
     logger.info(
-        "Google Drive extraction completed. Downloaded: %s files",
+        "Google Drive extraction completed. Downloaded: %s files; skipped: %s",
         downloaded,
+        skipped,
     )
+
+    return {
+        "files_found": len(files),
+        "files_downloaded": downloaded,
+        "files_skipped": skipped,
+    }
 
 
 if __name__ == "__main__":
