@@ -1,0 +1,7 @@
+table,bronze_records,silver_records,records_removed,null_primary_keys,duplicate_primary_keys,status
+users,2000,2000,0,0,0,PASS
+restaurants,120,120,0,0,0,PASS
+orders,15500,15500,0,0,0,PASS
+order_items,38754,38754,0,0,0,PASS
+payments,17327,17327,0,0,0,PASS
+couriers,150,150,0,0,0,PASS
