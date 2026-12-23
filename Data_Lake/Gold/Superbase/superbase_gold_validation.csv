@@ -1,0 +1,7 @@
+dataset,status,records,issues
+dim_users,PASS,2000,None
+dim_restaurants,PASS,120,None
+dim_couriers,PASS,150,None
+fact_orders,PASS,15500,None
+fact_order_items,PASS,38754,None
+fact_payments,PASS,17327,None
