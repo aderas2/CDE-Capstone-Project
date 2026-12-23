@@ -1,0 +1,43 @@
+[2026-12-23T18:39:29.263+0000] {processor.py:186} INFO - Started process (PID=181) to work on /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:39:29.318+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/cdebite_data_pipeline.py for tasks to queue
+[2026-12-23T18:39:29.413+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:29.408+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:39:29.695+0000] {processor.py:925} INFO - DAG(s) 'cdebite_data_pipeline' retrieved from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:39:31.861+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:31.857+0000] {override.py:1912} INFO - Created Permission View: can read on DAG:cdebite_data_pipeline
+[2026-12-23T18:39:31.910+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:31.908+0000] {override.py:1912} INFO - Created Permission View: can edit on DAG:cdebite_data_pipeline
+[2026-12-23T18:39:31.932+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:31.932+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG:cdebite_data_pipeline
+[2026-12-23T18:39:31.955+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:31.954+0000] {override.py:1912} INFO - Created Permission View: menu access on DAG Run:cdebite_data_pipeline
+[2026-12-23T18:39:31.973+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:31.972+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Run:cdebite_data_pipeline
+[2026-12-23T18:39:31.992+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:31.991+0000] {override.py:1912} INFO - Created Permission View: can create on DAG Run:cdebite_data_pipeline
+[2026-12-23T18:39:32.010+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:32.009+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG Run:cdebite_data_pipeline
+[2026-12-23T18:39:32.012+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:32.012+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-23T18:39:32.069+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:32.068+0000] {dag.py:3262} INFO - Creating ORM DAG for cdebite_data_pipeline
+[2026-12-23T18:39:32.073+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:39:32.073+0000] {dag.py:4180} INFO - Setting next_dagrun for cdebite_data_pipeline to None, run_after=None
+[2026-12-23T18:39:32.150+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/cdebite_data_pipeline.py took 3.086 seconds
+[2026-12-23T18:40:02.894+0000] {processor.py:186} INFO - Started process (PID=186) to work on /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:40:02.913+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/cdebite_data_pipeline.py for tasks to queue
+[2026-12-23T18:40:02.958+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:40:02.951+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:40:03.133+0000] {processor.py:925} INFO - DAG(s) 'cdebite_data_pipeline' retrieved from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:40:03.410+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:40:03.409+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-23T18:40:03.460+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:40:03.460+0000] {dag.py:4180} INFO - Setting next_dagrun for cdebite_data_pipeline to None, run_after=None
+[2026-12-23T18:40:03.533+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/cdebite_data_pipeline.py took 0.692 seconds
+[2026-12-23T18:40:34.053+0000] {processor.py:186} INFO - Started process (PID=191) to work on /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:40:34.060+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/cdebite_data_pipeline.py for tasks to queue
+[2026-12-23T18:40:34.076+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:40:34.071+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:40:34.134+0000] {processor.py:925} INFO - DAG(s) 'cdebite_data_pipeline' retrieved from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:40:34.264+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:40:34.264+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-23T18:40:34.299+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:40:34.299+0000] {dag.py:4180} INFO - Setting next_dagrun for cdebite_data_pipeline to None, run_after=None
+[2026-12-23T18:40:34.334+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/cdebite_data_pipeline.py took 0.300 seconds
+[2026-12-23T18:41:04.599+0000] {processor.py:186} INFO - Started process (PID=196) to work on /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:41:04.603+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/cdebite_data_pipeline.py for tasks to queue
+[2026-12-23T18:41:04.610+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:41:04.609+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:41:04.642+0000] {processor.py:925} INFO - DAG(s) 'cdebite_data_pipeline' retrieved from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:41:04.701+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:41:04.700+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-23T18:41:04.723+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:41:04.722+0000] {dag.py:4180} INFO - Setting next_dagrun for cdebite_data_pipeline to None, run_after=None
+[2026-12-23T18:41:04.750+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/cdebite_data_pipeline.py took 0.167 seconds
+[2026-12-23T18:41:35.202+0000] {processor.py:186} INFO - Started process (PID=201) to work on /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:41:35.205+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/cdebite_data_pipeline.py for tasks to queue
+[2026-12-23T18:41:35.213+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:41:35.212+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:41:35.257+0000] {processor.py:925} INFO - DAG(s) 'cdebite_data_pipeline' retrieved from /opt/airflow/dags/cdebite_data_pipeline.py
+[2026-12-23T18:41:35.360+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:41:35.359+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-23T18:41:35.400+0000] {logging_mixin.py:190} INFO - [2026-12-23T18:41:35.399+0000] {dag.py:4180} INFO - Setting next_dagrun for cdebite_data_pipeline to None, run_after=None
+[2026-12-23T18:41:35.457+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/cdebite_data_pipeline.py took 0.272 seconds
