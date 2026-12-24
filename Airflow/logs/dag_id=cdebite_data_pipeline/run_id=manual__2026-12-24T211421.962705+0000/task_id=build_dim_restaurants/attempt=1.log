@@ -1,0 +1,46 @@
+[2026-12-24T21:16:12.491+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T21:16:12.618+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdebite_data_pipeline.build_dim_restaurants manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:16:12.683+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdebite_data_pipeline.build_dim_restaurants manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:16:12.688+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T21:16:12.788+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): build_dim_restaurants> on 2026-12-24 21:14:21.962705+00:00
+[2026-12-24T21:16:12.858+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'cdebite_data_pipeline', 'build_dim_restaurants', 'manual__2026-12-24T21:14:21.962705+00:00', '--job-id', '43', '--raw', '--subdir', 'DAGS_FOLDER/cdebite_data_pipeline.py', '--cfg-path', '/tmp/tmpeqh906ro']
+[2026-12-24T21:16:12.871+0000] {standard_task_runner.py:105} INFO - Job 43: Subtask build_dim_restaurants
+[2026-12-24T21:16:12.872+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=528) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T21:16:12.875+0000] {standard_task_runner.py:72} INFO - Started process 533 to run task
+[2026-12-24T21:16:13.209+0000] {task_command.py:467} INFO - Running <TaskInstance: cdebite_data_pipeline.build_dim_restaurants manual__2026-12-24T21:14:21.962705+00:00 [running]> on host d52627bb689b
+[2026-12-24T21:16:13.698+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='cdebite-data-engineering' AIRFLOW_CTX_DAG_ID='cdebite_data_pipeline' AIRFLOW_CTX_TASK_ID='build_dim_restaurants' AIRFLOW_CTX_EXECUTION_DATE='2026-12-24T21:14:21.962705+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-24T21:14:21.962705+00:00'
+[2026-12-24T21:16:13.730+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T21:16:13.869+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T21:16:13.900+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python -u /opt/***/Ingestion_Task/Transform/build_dim_restaurants.py']
+[2026-12-24T21:16:13.982+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T21:16:18.830+0000] {subprocess.py:106} INFO - BUILDING GOLD DIM_RESTAURANTS
+[2026-12-24T21:16:18.834+0000] {subprocess.py:106} INFO - ==================================================
+[2026-12-24T21:16:19.643+0000] {subprocess.py:106} INFO - Silver records loaded: 120
+[2026-12-24T21:16:19.950+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:19.956+0000] {subprocess.py:106} INFO - DIM_RESTAURANTS TRANSFORMATION SUMMARY
+[2026-12-24T21:16:19.959+0000] {subprocess.py:106} INFO - --------------------------------------------------
+[2026-12-24T21:16:19.962+0000] {subprocess.py:106} INFO - Source records: 120
+[2026-12-24T21:16:19.971+0000] {subprocess.py:106} INFO - Gold records: 120
+[2026-12-24T21:16:19.974+0000] {subprocess.py:106} INFO - Gold columns: 11
+[2026-12-24T21:16:19.976+0000] {subprocess.py:106} INFO - Unique restaurants: 120
+[2026-12-24T21:16:19.977+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:19.980+0000] {subprocess.py:106} INFO - Restaurant status:
+[2026-12-24T21:16:19.984+0000] {subprocess.py:106} INFO - is_active
+[2026-12-24T21:16:19.989+0000] {subprocess.py:106} INFO - True     109
+[2026-12-24T21:16:19.994+0000] {subprocess.py:106} INFO - False     11
+[2026-12-24T21:16:20.008+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:20.012+0000] {subprocess.py:106} INFO - Restaurant cities:
+[2026-12-24T21:16:20.014+0000] {subprocess.py:106} INFO - city
+[2026-12-24T21:16:20.020+0000] {subprocess.py:106} INFO - Lisbon     36
+[2026-12-24T21:16:20.030+0000] {subprocess.py:106} INFO - Porto      34
+[2026-12-24T21:16:20.032+0000] {subprocess.py:106} INFO - Braga      31
+[2026-12-24T21:16:20.035+0000] {subprocess.py:106} INFO - Coimbra    19
+[2026-12-24T21:16:20.041+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:20.051+0000] {subprocess.py:106} INFO - Gold output: /opt/***/Data_Lake/Gold/Superbase/dim_restaurants.parquet
+[2026-12-24T21:16:20.057+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:20.059+0000] {subprocess.py:106} INFO - DIM_RESTAURANTS transformation completed successfully.
+[2026-12-24T21:16:20.363+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T21:16:20.461+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T21:16:20.464+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=cdebite_data_pipeline, task_id=build_dim_restaurants, run_id=manual__2026-12-24T21:14:21.962705+00:00, execution_date=20261224T211421, start_date=20261224T211612, end_date=20261224T211620
+[2026-12-24T21:16:20.680+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T21:16:20.707+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

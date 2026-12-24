@@ -12,7 +12,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth
     PYTHONPATH: /opt/airflow
-    GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/credentials/cdebite_service_account.json
+    GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/credentials/google_service_account.json
   volumes:
     - ./dags:/opt/airflow/dags
     - ./logs:/opt/airflow/logs

@@ -1,0 +1,88 @@
+[2026-12-24T21:14:24.072+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T21:14:24.144+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdebite_data_pipeline.bronze_s3_ingestion manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:14:24.192+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdebite_data_pipeline.bronze_s3_ingestion manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:14:24.197+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T21:14:24.245+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): bronze_s3_ingestion> on 2026-12-24 21:14:21.962705+00:00
+[2026-12-24T21:14:24.294+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=203) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T21:14:24.282+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'cdebite_data_pipeline', 'bronze_s3_ingestion', 'manual__2026-12-24T21:14:21.962705+00:00', '--job-id', '28', '--raw', '--subdir', 'DAGS_FOLDER/cdebite_data_pipeline.py', '--cfg-path', '/tmp/tmpk5fy7fvm']
+[2026-12-24T21:14:24.301+0000] {standard_task_runner.py:105} INFO - Job 28: Subtask bronze_s3_ingestion
+[2026-12-24T21:14:24.300+0000] {standard_task_runner.py:72} INFO - Started process 204 to run task
+[2026-12-24T21:14:24.468+0000] {task_command.py:467} INFO - Running <TaskInstance: cdebite_data_pipeline.bronze_s3_ingestion manual__2026-12-24T21:14:21.962705+00:00 [running]> on host d52627bb689b
+[2026-12-24T21:14:24.982+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='cdebite-data-engineering' AIRFLOW_CTX_DAG_ID='cdebite_data_pipeline' AIRFLOW_CTX_TASK_ID='bronze_s3_ingestion' AIRFLOW_CTX_EXECUTION_DATE='2026-12-24T21:14:21.962705+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-24T21:14:21.962705+00:00'
+[2026-12-24T21:14:25.004+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T21:14:25.115+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T21:14:25.149+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python -u /opt/***/Ingestion_Task/Extract/s3_bronze.py']
+[2026-12-24T21:14:25.223+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T21:14:31.105+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:31,104 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+[2026-12-24T21:14:32.835+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:32,835 - INFO - Found 31 objects under cdebite/app_events/
+[2026-12-24T21:14:32.963+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:32,963 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=01/part-000.snappy.parquet
+[2026-12-24T21:14:33.110+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,110 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=02/part-000.snappy.parquet
+[2026-12-24T21:14:33.267+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,264 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=03/part-000.snappy.parquet
+[2026-12-24T21:14:33.338+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,337 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=04/part-000.snappy.parquet
+[2026-12-24T21:14:33.411+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,405 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=05/part-000.snappy.parquet
+[2026-12-24T21:14:33.500+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,500 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=06/part-000.snappy.parquet
+[2026-12-24T21:14:33.592+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,591 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=07/part-000.snappy.parquet
+[2026-12-24T21:14:33.629+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,629 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=08/part-000.snappy.parquet
+[2026-12-24T21:14:33.668+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,668 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=09/part-000.snappy.parquet
+[2026-12-24T21:14:33.704+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,704 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=10/part-000.snappy.parquet
+[2026-12-24T21:14:33.749+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,749 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=11/part-000.snappy.parquet
+[2026-12-24T21:14:33.794+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,794 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=12/part-000.snappy.parquet
+[2026-12-24T21:14:33.835+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,834 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=13/part-000.snappy.parquet
+[2026-12-24T21:14:33.873+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,873 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=14/part-000.snappy.parquet
+[2026-12-24T21:14:33.912+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,912 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=15/part-000.snappy.parquet
+[2026-12-24T21:14:33.954+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,954 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=16/part-000.snappy.parquet
+[2026-12-24T21:14:33.996+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:33,996 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=17/part-000.snappy.parquet
+[2026-12-24T21:14:34.037+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,037 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=18/part-000.snappy.parquet
+[2026-12-24T21:14:34.084+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,084 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=19/part-000.snappy.parquet
+[2026-12-24T21:14:34.123+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,123 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=20/part-000.snappy.parquet
+[2026-12-24T21:14:34.161+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,161 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=21/part-000.snappy.parquet
+[2026-12-24T21:14:34.200+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,200 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=22/part-000.snappy.parquet
+[2026-12-24T21:14:34.238+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,237 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=23/part-000.snappy.parquet
+[2026-12-24T21:14:34.275+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,275 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=24/part-000.snappy.parquet
+[2026-12-24T21:14:34.317+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,317 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=25/part-000.snappy.parquet
+[2026-12-24T21:14:34.372+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,372 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=26/part-000.snappy.parquet
+[2026-12-24T21:14:34.421+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,421 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=27/part-000.snappy.parquet
+[2026-12-24T21:14:34.467+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,467 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=28/part-000.snappy.parquet
+[2026-12-24T21:14:34.516+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,515 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=29/part-000.snappy.parquet
+[2026-12-24T21:14:34.576+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,576 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=30/part-000.snappy.parquet
+[2026-12-24T21:14:34.628+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,628 - INFO - Unchanged: cdebite/app_events/year=2026/month=10/day=31/part-000.snappy.parquet
+[2026-12-24T21:14:34.630+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:34,628 - INFO - Completed cdebite/app_events/ | Downloaded: 0 | Total objects: 31
+[2026-12-24T21:14:35.347+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,347 - INFO - Found 31 objects under cdebite/driver_gps_pings/
+[2026-12-24T21:14:35.514+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,514 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=01/part-000.snappy.parquet
+[2026-12-24T21:14:35.637+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,637 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=02/part-000.snappy.parquet
+[2026-12-24T21:14:35.723+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,722 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=03/part-000.snappy.parquet
+[2026-12-24T21:14:35.779+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,779 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=04/part-000.snappy.parquet
+[2026-12-24T21:14:35.835+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,834 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=05/part-000.snappy.parquet
+[2026-12-24T21:14:35.881+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,881 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=06/part-000.snappy.parquet
+[2026-12-24T21:14:35.915+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,915 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=07/part-000.snappy.parquet
+[2026-12-24T21:14:35.953+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,952 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=08/part-000.snappy.parquet
+[2026-12-24T21:14:35.991+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:35,990 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=09/part-000.snappy.parquet
+[2026-12-24T21:14:36.024+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,024 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=10/part-000.snappy.parquet
+[2026-12-24T21:14:36.061+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,061 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=11/part-000.snappy.parquet
+[2026-12-24T21:14:36.137+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,136 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=12/part-000.snappy.parquet
+[2026-12-24T21:14:36.174+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,174 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=13/part-000.snappy.parquet
+[2026-12-24T21:14:36.210+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,209 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=14/part-000.snappy.parquet
+[2026-12-24T21:14:36.244+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,243 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=15/part-000.snappy.parquet
+[2026-12-24T21:14:36.280+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,280 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=16/part-000.snappy.parquet
+[2026-12-24T21:14:36.317+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,317 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=17/part-000.snappy.parquet
+[2026-12-24T21:14:36.349+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,349 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=18/part-000.snappy.parquet
+[2026-12-24T21:14:36.384+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,384 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=19/part-000.snappy.parquet
+[2026-12-24T21:14:36.419+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,419 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=20/part-000.snappy.parquet
+[2026-12-24T21:14:36.459+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,459 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=21/part-000.snappy.parquet
+[2026-12-24T21:14:36.503+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,503 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=22/part-000.snappy.parquet
+[2026-12-24T21:14:36.541+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,541 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=23/part-000.snappy.parquet
+[2026-12-24T21:14:36.581+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,581 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=24/part-000.snappy.parquet
+[2026-12-24T21:14:36.626+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,626 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=25/part-000.snappy.parquet
+[2026-12-24T21:14:36.672+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,672 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=26/part-000.snappy.parquet
+[2026-12-24T21:14:36.716+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,716 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=27/part-000.snappy.parquet
+[2026-12-24T21:14:36.761+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,760 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=28/part-000.snappy.parquet
+[2026-12-24T21:14:36.806+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,806 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=29/part-000.snappy.parquet
+[2026-12-24T21:14:36.849+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,848 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=30/part-000.snappy.parquet
+[2026-12-24T21:14:36.888+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,888 - INFO - Unchanged: cdebite/driver_gps_pings/year=2026/month=10/day=31/part-000.snappy.parquet
+[2026-12-24T21:14:36.891+0000] {subprocess.py:106} INFO - 2026-12-24 21:14:36,888 - INFO - Completed cdebite/driver_gps_pings/ | Downloaded: 0 | Total objects: 31
+[2026-12-24T21:14:37.085+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T21:14:37.132+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T21:14:37.134+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=cdebite_data_pipeline, task_id=bronze_s3_ingestion, run_id=manual__2026-12-24T21:14:21.962705+00:00, execution_date=20261224T211421, start_date=20261224T211424, end_date=20261224T211437
+[2026-12-24T21:14:37.223+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T21:14:37.278+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T21:14:37.285+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

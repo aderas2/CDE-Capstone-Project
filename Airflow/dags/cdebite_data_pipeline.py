@@ -1,6 +1,6 @@
 
 from datetime import timedelta
-
+import os
 import pendulum
 
 from airflow import DAG
@@ -15,23 +15,30 @@ from airflow.operators.empty import EmptyOperator
 PROJECT_ROOT = "/opt/airflow"
 INGESTION_ROOT = f"{PROJECT_ROOT}/Ingestion_Task"
 
+
 default_args = {
     "owner": "cdebite-data-engineering",
     "depends_on_past": False,
     "retries": 1,
     "retry_delay": timedelta(minutes=5),
+    "email": [os.getenv("AIRFLOW__SMTP__SMTP_USER")],
+    "email_on_failure": True,
+    "email_on_retry": False,
 }
+
 
 
 # --------------------------------------------------
 # SCRIPT EXECUTION HELPER
 # --------------------------------------------------
 
+
 def run_script(task_id, script_path):
     return BashOperator(
         task_id=task_id,
         bash_command=f"python -u {INGESTION_ROOT}/{script_path}",
         cwd=PROJECT_ROOT,
+        execution_timeout=timedelta(hours=2),
     )
 
 
@@ -44,7 +51,7 @@ with DAG(
     description="End-to-end CDEBite Bronze, Silver and Gold data pipeline",
     default_args=default_args,
     start_date=pendulum.datetime(2026, 12, 23, tz="UTC"),
-    schedule=None,
+    schedule="0 2 * * *",
     catchup=False,
     max_active_runs=1,
     max_active_tasks=4,

@@ -1,0 +1,48 @@
+[2026-12-24T21:16:12.527+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T21:16:12.650+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdebite_data_pipeline.build_dim_couriers manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:16:12.734+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdebite_data_pipeline.build_dim_couriers manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:16:12.753+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T21:16:12.834+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): build_dim_couriers> on 2026-12-24 21:14:21.962705+00:00
+[2026-12-24T21:16:12.896+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=526) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T21:16:12.897+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'cdebite_data_pipeline', 'build_dim_couriers', 'manual__2026-12-24T21:14:21.962705+00:00', '--job-id', '46', '--raw', '--subdir', 'DAGS_FOLDER/cdebite_data_pipeline.py', '--cfg-path', '/tmp/tmpvv8qmlkb']
+[2026-12-24T21:16:12.911+0000] {standard_task_runner.py:72} INFO - Started process 534 to run task
+[2026-12-24T21:16:12.912+0000] {standard_task_runner.py:105} INFO - Job 46: Subtask build_dim_couriers
+[2026-12-24T21:16:13.309+0000] {task_command.py:467} INFO - Running <TaskInstance: cdebite_data_pipeline.build_dim_couriers manual__2026-12-24T21:14:21.962705+00:00 [running]> on host d52627bb689b
+[2026-12-24T21:16:13.922+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='cdebite-data-engineering' AIRFLOW_CTX_DAG_ID='cdebite_data_pipeline' AIRFLOW_CTX_TASK_ID='build_dim_couriers' AIRFLOW_CTX_EXECUTION_DATE='2026-12-24T21:14:21.962705+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-24T21:14:21.962705+00:00'
+[2026-12-24T21:16:13.925+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T21:16:14.023+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T21:16:14.025+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python -u /opt/***/Ingestion_Task/Transform/build_dim_couriers.py']
+[2026-12-24T21:16:14.081+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T21:16:18.645+0000] {subprocess.py:106} INFO - BUILDING GOLD DIM_COURIERS
+[2026-12-24T21:16:18.650+0000] {subprocess.py:106} INFO - ==================================================
+[2026-12-24T21:16:19.640+0000] {subprocess.py:106} INFO - Silver records loaded: 150
+[2026-12-24T21:16:19.882+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:19.885+0000] {subprocess.py:106} INFO - DIM_COURIERS TRANSFORMATION SUMMARY
+[2026-12-24T21:16:19.891+0000] {subprocess.py:106} INFO - --------------------------------------------------
+[2026-12-24T21:16:19.893+0000] {subprocess.py:106} INFO - Source records: 150
+[2026-12-24T21:16:19.896+0000] {subprocess.py:106} INFO - Gold records: 150
+[2026-12-24T21:16:19.903+0000] {subprocess.py:106} INFO - Gold columns: 6
+[2026-12-24T21:16:19.908+0000] {subprocess.py:106} INFO - Unique couriers: 150
+[2026-12-24T21:16:19.913+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:19.915+0000] {subprocess.py:106} INFO - Courier vehicle distribution:
+[2026-12-24T21:16:19.916+0000] {subprocess.py:106} INFO - vehicle_type
+[2026-12-24T21:16:19.919+0000] {subprocess.py:106} INFO - scooter       56
+[2026-12-24T21:16:19.928+0000] {subprocess.py:106} INFO - bicycle       52
+[2026-12-24T21:16:19.934+0000] {subprocess.py:106} INFO - motorcycle    42
+[2026-12-24T21:16:19.937+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:19.939+0000] {subprocess.py:106} INFO - Courier city distribution:
+[2026-12-24T21:16:19.940+0000] {subprocess.py:106} INFO - city
+[2026-12-24T21:16:19.954+0000] {subprocess.py:106} INFO - Lisbon     41
+[2026-12-24T21:16:19.955+0000] {subprocess.py:106} INFO - Coimbra    38
+[2026-12-24T21:16:19.960+0000] {subprocess.py:106} INFO - Braga      37
+[2026-12-24T21:16:19.965+0000] {subprocess.py:106} INFO - Porto      34
+[2026-12-24T21:16:19.975+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:19.978+0000] {subprocess.py:106} INFO - Gold output: /opt/***/Data_Lake/Gold/Superbase/dim_couriers.parquet
+[2026-12-24T21:16:19.981+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:19.985+0000] {subprocess.py:106} INFO - DIM_COURIERS transformation completed successfully.
+[2026-12-24T21:16:20.274+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T21:16:20.403+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T21:16:20.415+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=cdebite_data_pipeline, task_id=build_dim_couriers, run_id=manual__2026-12-24T21:14:21.962705+00:00, execution_date=20261224T211421, start_date=20261224T211612, end_date=20261224T211620
+[2026-12-24T21:16:20.630+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T21:16:20.730+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T21:16:20.738+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

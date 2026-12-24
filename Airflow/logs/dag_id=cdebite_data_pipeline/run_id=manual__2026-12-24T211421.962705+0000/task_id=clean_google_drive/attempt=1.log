@@ -1,0 +1,79 @@
+[2026-12-24T21:15:53.020+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T21:15:53.143+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdebite_data_pipeline.clean_google_drive manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:15:53.214+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdebite_data_pipeline.clean_google_drive manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:15:53.231+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T21:15:53.378+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): clean_google_drive> on 2026-12-24 21:14:21.962705+00:00
+[2026-12-24T21:15:53.460+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=446) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T21:15:53.491+0000] {standard_task_runner.py:72} INFO - Started process 456 to run task
+[2026-12-24T21:15:53.474+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'cdebite_data_pipeline', 'clean_google_drive', 'manual__2026-12-24T21:14:21.962705+00:00', '--job-id', '40', '--raw', '--subdir', 'DAGS_FOLDER/cdebite_data_pipeline.py', '--cfg-path', '/tmp/tmp1m6tyudy']
+[2026-12-24T21:15:53.560+0000] {standard_task_runner.py:105} INFO - Job 40: Subtask clean_google_drive
+[2026-12-24T21:15:53.945+0000] {task_command.py:467} INFO - Running <TaskInstance: cdebite_data_pipeline.clean_google_drive manual__2026-12-24T21:14:21.962705+00:00 [running]> on host d52627bb689b
+[2026-12-24T21:15:54.534+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='cdebite-data-engineering' AIRFLOW_CTX_DAG_ID='cdebite_data_pipeline' AIRFLOW_CTX_TASK_ID='clean_google_drive' AIRFLOW_CTX_EXECUTION_DATE='2026-12-24T21:14:21.962705+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-24T21:14:21.962705+00:00'
+[2026-12-24T21:15:54.542+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T21:15:54.627+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T21:15:54.629+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python -u /opt/***/Ingestion_Task/Transform/clean_google_drive.py']
+[2026-12-24T21:15:54.724+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T21:16:02.384+0000] {subprocess.py:106} INFO - Excel files found: 4
+[2026-12-24T21:16:02.390+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:02.392+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:02.394+0000] {subprocess.py:106} INFO - WORKBOOK: courier_shifts_incentives.xlsx
+[2026-12-24T21:16:02.396+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:06.215+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:06.218+0000] {subprocess.py:106} INFO - Worksheet: Sheet1
+[2026-12-24T21:16:06.226+0000] {subprocess.py:106} INFO - Original records: 3,472
+[2026-12-24T21:16:06.816+0000] {subprocess.py:106} INFO - Columns: 8
+[2026-12-24T21:16:06.818+0000] {subprocess.py:106} INFO - Exact duplicates removed: 0
+[2026-12-24T21:16:06.823+0000] {subprocess.py:106} INFO - Final records: 3,472
+[2026-12-24T21:16:06.825+0000] {subprocess.py:106} INFO - Saved: /opt/***/Data_Lake/Silver/Google_Drive/courier_shifts_incentives/sheet1.parquet
+[2026-12-24T21:16:06.827+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:06.829+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:06.830+0000] {subprocess.py:106} INFO - WORKBOOK: marketing_campaigns_promos.xlsx
+[2026-12-24T21:16:06.832+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:06.866+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:06.875+0000] {subprocess.py:106} INFO - Worksheet: Sheet1
+[2026-12-24T21:16:06.882+0000] {subprocess.py:106} INFO - Original records: 5
+[2026-12-24T21:16:06.996+0000] {subprocess.py:106} INFO - Columns: 9
+[2026-12-24T21:16:06.997+0000] {subprocess.py:106} INFO - Exact duplicates removed: 0
+[2026-12-24T21:16:06.999+0000] {subprocess.py:106} INFO - Final records: 5
+[2026-12-24T21:16:07.001+0000] {subprocess.py:106} INFO - Saved: /opt/***/Data_Lake/Silver/Google_Drive/marketing_campaigns_promos/sheet1.parquet
+[2026-12-24T21:16:07.002+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:07.006+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:07.009+0000] {subprocess.py:106} INFO - WORKBOOK: restuarant_commission_contracts.xlsx
+[2026-12-24T21:16:07.016+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:07.142+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:07.144+0000] {subprocess.py:106} INFO - Worksheet: Sheet1
+[2026-12-24T21:16:07.146+0000] {subprocess.py:106} INFO - Original records: 240
+[2026-12-24T21:16:07.241+0000] {subprocess.py:106} INFO - Columns: 7
+[2026-12-24T21:16:07.243+0000] {subprocess.py:106} INFO - Exact duplicates removed: 0
+[2026-12-24T21:16:07.244+0000] {subprocess.py:106} INFO - Final records: 240
+[2026-12-24T21:16:07.246+0000] {subprocess.py:106} INFO - Saved: /opt/***/Data_Lake/Silver/Google_Drive/restuarant_commission_contracts/sheet1.parquet
+[2026-12-24T21:16:07.247+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:07.249+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:07.251+0000] {subprocess.py:106} INFO - WORKBOOK: support_refunds_disputes.xlsx
+[2026-12-24T21:16:07.252+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:07.472+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:07.475+0000] {subprocess.py:106} INFO - Worksheet: Sheet1
+[2026-12-24T21:16:07.477+0000] {subprocess.py:106} INFO - Original records: 662
+[2026-12-24T21:16:07.582+0000] {subprocess.py:106} INFO - Columns: 6
+[2026-12-24T21:16:07.584+0000] {subprocess.py:106} INFO - Exact duplicates removed: 0
+[2026-12-24T21:16:07.590+0000] {subprocess.py:106} INFO - Final records: 662
+[2026-12-24T21:16:07.593+0000] {subprocess.py:106} INFO - Saved: /opt/***/Data_Lake/Silver/Google_Drive/support_refunds_disputes/sheet1.parquet
+[2026-12-24T21:16:07.597+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:07.600+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:07.602+0000] {subprocess.py:106} INFO - GOOGLE DRIVE SILVER TRANSFORMATION SUMMARY
+[2026-12-24T21:16:07.614+0000] {subprocess.py:106} INFO - ============================================================
+[2026-12-24T21:16:07.615+0000] {subprocess.py:106} INFO - Workbooks processed: 4
+[2026-12-24T21:16:07.617+0000] {subprocess.py:106} INFO - Worksheets processed: 4
+[2026-12-24T21:16:07.619+0000] {subprocess.py:106} INFO - Original records: 4,379
+[2026-12-24T21:16:07.624+0000] {subprocess.py:106} INFO - Final records: 4,379
+[2026-12-24T21:16:07.628+0000] {subprocess.py:106} INFO - Records removed: 0
+[2026-12-24T21:16:07.630+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:07.631+0000] {subprocess.py:106} INFO - Silver location: /opt/***/Data_Lake/Silver/Google_Drive
+[2026-12-24T21:16:07.633+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:16:07.635+0000] {subprocess.py:106} INFO - Google Drive Silver transformation completed.
+[2026-12-24T21:16:07.845+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T21:16:07.914+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T21:16:07.917+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=cdebite_data_pipeline, task_id=clean_google_drive, run_id=manual__2026-12-24T21:14:21.962705+00:00, execution_date=20261224T211421, start_date=20261224T211553, end_date=20261224T211607
+[2026-12-24T21:16:08.070+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T21:16:08.262+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T21:16:08.273+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

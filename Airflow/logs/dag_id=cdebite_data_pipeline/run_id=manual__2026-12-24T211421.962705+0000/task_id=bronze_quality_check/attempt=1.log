@@ -1,0 +1,152 @@
+[2026-12-24T21:15:17.245+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T21:15:17.315+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdebite_data_pipeline.bronze_quality_check manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:15:17.332+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdebite_data_pipeline.bronze_quality_check manual__2026-12-24T21:14:21.962705+00:00 [queued]>
+[2026-12-24T21:15:17.334+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T21:15:17.359+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): bronze_quality_check> on 2026-12-24 21:14:21.962705+00:00
+[2026-12-24T21:15:17.376+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'cdebite_data_pipeline', 'bronze_quality_check', 'manual__2026-12-24T21:14:21.962705+00:00', '--job-id', '31', '--raw', '--subdir', 'DAGS_FOLDER/cdebite_data_pipeline.py', '--cfg-path', '/tmp/tmplmlbu545']
+[2026-12-24T21:15:17.377+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=250) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T21:15:17.381+0000] {standard_task_runner.py:105} INFO - Job 31: Subtask bronze_quality_check
+[2026-12-24T21:15:17.383+0000] {standard_task_runner.py:72} INFO - Started process 251 to run task
+[2026-12-24T21:15:17.463+0000] {task_command.py:467} INFO - Running <TaskInstance: cdebite_data_pipeline.bronze_quality_check manual__2026-12-24T21:14:21.962705+00:00 [running]> on host d52627bb689b
+[2026-12-24T21:15:17.598+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='cdebite-data-engineering' AIRFLOW_CTX_DAG_ID='cdebite_data_pipeline' AIRFLOW_CTX_TASK_ID='bronze_quality_check' AIRFLOW_CTX_EXECUTION_DATE='2026-12-24T21:14:21.962705+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-24T21:14:21.962705+00:00'
+[2026-12-24T21:15:17.600+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T21:15:17.627+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T21:15:17.629+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python -u /opt/***/Ingestion_Task/Extract/bronze_quality_check.py']
+[2026-12-24T21:15:17.649+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T21:15:19.631+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:15:19.632+0000] {subprocess.py:106} INFO - BRONZE DATA QUALITY VALIDATION
+[2026-12-24T21:15:19.633+0000] {subprocess.py:106} INFO - ===========================================================================
+[2026-12-24T21:15:19.634+0000] {subprocess.py:106} INFO - Project root: /opt/***
+[2026-12-24T21:15:19.635+0000] {subprocess.py:106} INFO - PyArrow version: 19.0.1
+[2026-12-24T21:15:19.677+0000] {subprocess.py:106} INFO - 2026-12-24 21:15:19,677 | INFO | Superbase: validating 40 Parquet files
+[2026-12-24T21:15:22.718+0000] {subprocess.py:106} INFO - 2026-12-24 21:15:22,718 | INFO | S3: validating 62 Parquet files
+[2026-12-24T21:15:27.882+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:15:27.893+0000] {subprocess.py:106} INFO - VALIDATION RESULTS
+[2026-12-24T21:15:27.898+0000] {subprocess.py:106} INFO - ---------------------------------------------------------------------------
+[2026-12-24T21:15:27.918+0000] {subprocess.py:106} INFO -       source                                                                          file status                                   details
+[2026-12-24T21:15:27.926+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/couriers/couriers_20261223T092112Z.parquet   PASS      150 rows, 6 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.928+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/couriers/couriers_20261223T184727Z.parquet   PASS      150 rows, 6 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.930+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/couriers/couriers_20261224T201400Z.parquet   PASS      150 rows, 6 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.935+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/couriers/couriers_20261224T203711Z.parquet   PASS      150 rows, 6 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.940+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/couriers/couriers_20261224T210016Z.parquet   PASS      150 rows, 6 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.943+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/couriers/couriers_20261224T211434Z.parquet   PASS      150 rows, 6 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.945+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/order_items/order_items_20261223T092112Z.parquet   PASS   38,754 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.947+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/order_items/order_items_20261223T184727Z.parquet   PASS   38,754 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.948+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/order_items/order_items_20261224T200659Z.parquet   PASS   38,754 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.949+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/order_items/order_items_20261224T201400Z.parquet   PASS   38,754 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.951+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/order_items/order_items_20261224T203711Z.parquet   PASS   38,754 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.952+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/order_items/order_items_20261224T210016Z.parquet   PASS   38,754 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.956+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/order_items/order_items_20261224T211434Z.parquet   PASS   38,754 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.958+0000] {subprocess.py:106} INFO -    Superbase                              Superbase/orders/orders_20261223T092112Z.parquet   PASS  15,500 rows, 18 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.959+0000] {subprocess.py:106} INFO -    Superbase                              Superbase/orders/orders_20261223T184727Z.parquet   PASS  15,500 rows, 18 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.961+0000] {subprocess.py:106} INFO -    Superbase                              Superbase/orders/orders_20261224T200659Z.parquet   PASS  15,500 rows, 18 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.963+0000] {subprocess.py:106} INFO -    Superbase                              Superbase/orders/orders_20261224T201400Z.parquet   PASS  15,500 rows, 18 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.964+0000] {subprocess.py:106} INFO -    Superbase                              Superbase/orders/orders_20261224T203711Z.parquet   PASS  15,500 rows, 18 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.970+0000] {subprocess.py:106} INFO -    Superbase                              Superbase/orders/orders_20261224T210016Z.parquet   PASS  15,500 rows, 18 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.981+0000] {subprocess.py:106} INFO -    Superbase                              Superbase/orders/orders_20261224T211434Z.parquet   PASS  15,500 rows, 18 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.991+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/payments/payments_20261223T092112Z.parquet   PASS  17,327 rows, 10 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.995+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/payments/payments_20261223T184727Z.parquet   PASS  17,327 rows, 10 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.997+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/payments/payments_20261224T201400Z.parquet   PASS  17,327 rows, 10 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:27.999+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/payments/payments_20261224T203711Z.parquet   PASS  17,327 rows, 10 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.001+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/payments/payments_20261224T210016Z.parquet   PASS  17,327 rows, 10 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.003+0000] {subprocess.py:106} INFO -    Superbase                          Superbase/payments/payments_20261224T211434Z.parquet   PASS  17,327 rows, 10 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.005+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/restaurants/restaurants_20261223T092112Z.parquet   PASS     120 rows, 11 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.007+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/restaurants/restaurants_20261223T184727Z.parquet   PASS     120 rows, 11 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.009+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/restaurants/restaurants_20261224T200659Z.parquet   PASS     120 rows, 11 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.010+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/restaurants/restaurants_20261224T201400Z.parquet   PASS     120 rows, 11 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.012+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/restaurants/restaurants_20261224T203711Z.parquet   PASS     120 rows, 11 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.013+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/restaurants/restaurants_20261224T210016Z.parquet   PASS     120 rows, 11 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.015+0000] {subprocess.py:106} INFO -    Superbase                    Superbase/restaurants/restaurants_20261224T211434Z.parquet   PASS     120 rows, 11 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.017+0000] {subprocess.py:106} INFO -    Superbase                                Superbase/users/users_20261223T092112Z.parquet   PASS    2,000 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.018+0000] {subprocess.py:106} INFO -    Superbase                                Superbase/users/users_20261223T184727Z.parquet   PASS    2,000 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.020+0000] {subprocess.py:106} INFO -    Superbase                                Superbase/users/users_20261224T200659Z.parquet   PASS    2,000 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.024+0000] {subprocess.py:106} INFO -    Superbase                                Superbase/users/users_20261224T201400Z.parquet   PASS    2,000 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.026+0000] {subprocess.py:106} INFO -    Superbase                                Superbase/users/users_20261224T203711Z.parquet   PASS    2,000 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.028+0000] {subprocess.py:106} INFO -    Superbase                                Superbase/users/users_20261224T210016Z.parquet   PASS    2,000 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.030+0000] {subprocess.py:106} INFO -    Superbase                                Superbase/users/users_20261224T211434Z.parquet   PASS    2,000 rows, 8 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.032+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=01/part-000.snappy.parquet   PASS   2,499 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.034+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=02/part-000.snappy.parquet   PASS   2,501 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.035+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=03/part-000.snappy.parquet   PASS   2,502 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.041+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=04/part-000.snappy.parquet   PASS   2,497 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.043+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=05/part-000.snappy.parquet   PASS   2,513 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.045+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=06/part-000.snappy.parquet   PASS   2,485 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.047+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=07/part-000.snappy.parquet   PASS   2,502 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.048+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=08/part-000.snappy.parquet   PASS   2,497 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.050+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=09/part-000.snappy.parquet   PASS   2,506 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.051+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=10/part-000.snappy.parquet   PASS   2,495 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.053+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=11/part-000.snappy.parquet   PASS   2,494 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.057+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=12/part-000.snappy.parquet   PASS   2,507 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.060+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=13/part-000.snappy.parquet   PASS   2,500 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.061+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=14/part-000.snappy.parquet   PASS   2,496 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.063+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=15/part-000.snappy.parquet   PASS   2,498 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.065+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=16/part-000.snappy.parquet   PASS   2,501 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.066+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=17/part-000.snappy.parquet   PASS   2,505 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.068+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=18/part-000.snappy.parquet   PASS   2,502 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.074+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=19/part-000.snappy.parquet   PASS   2,511 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.077+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=20/part-000.snappy.parquet   PASS   2,484 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.079+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=21/part-000.snappy.parquet   PASS   2,502 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.080+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=22/part-000.snappy.parquet   PASS   2,507 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.082+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=23/part-000.snappy.parquet   PASS   2,497 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.083+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=24/part-000.snappy.parquet   PASS   2,498 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.085+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=25/part-000.snappy.parquet   PASS   2,504 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.087+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=26/part-000.snappy.parquet   PASS   2,496 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.092+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=27/part-000.snappy.parquet   PASS   2,499 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.094+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=28/part-000.snappy.parquet   PASS   2,497 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.096+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=29/part-000.snappy.parquet   PASS   2,504 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.097+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=30/part-000.snappy.parquet   PASS   2,494 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.099+0000] {subprocess.py:106} INFO -           S3       S3/cdebite/app_events/year=2026/month=10/day=31/part-000.snappy.parquet   PASS   2,497 rows, 13 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.101+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=01/part-000.snappy.parquet   PASS   2,650 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.102+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=02/part-000.snappy.parquet   PASS   2,575 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.104+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=03/part-000.snappy.parquet   PASS   2,498 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.107+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=04/part-000.snappy.parquet   PASS   2,613 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.109+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=05/part-000.snappy.parquet   PASS   2,624 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.111+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=06/part-000.snappy.parquet   PASS   2,454 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.112+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=07/part-000.snappy.parquet   PASS   2,640 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.115+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=08/part-000.snappy.parquet   PASS   2,572 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.116+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=09/part-000.snappy.parquet   PASS   2,544 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.118+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=10/part-000.snappy.parquet   PASS   2,593 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.119+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=11/part-000.snappy.parquet   PASS   2,588 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.123+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=12/part-000.snappy.parquet   PASS   2,616 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.125+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=13/part-000.snappy.parquet   PASS   2,673 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.128+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=14/part-000.snappy.parquet   PASS   2,580 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.129+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=15/part-000.snappy.parquet   PASS   2,487 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.132+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=16/part-000.snappy.parquet   PASS   2,615 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.134+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=17/part-000.snappy.parquet   PASS   2,540 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.135+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=18/part-000.snappy.parquet   PASS   2,492 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.137+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=19/part-000.snappy.parquet   PASS   2,574 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.140+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=20/part-000.snappy.parquet   PASS   2,636 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.142+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=21/part-000.snappy.parquet   PASS   2,604 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.144+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=22/part-000.snappy.parquet   PASS   2,590 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.145+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=23/part-000.snappy.parquet   PASS   2,553 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.147+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=24/part-000.snappy.parquet   PASS   2,498 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.148+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=25/part-000.snappy.parquet   PASS   2,575 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.150+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=26/part-000.snappy.parquet   PASS   2,647 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.152+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=27/part-000.snappy.parquet   PASS   2,535 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.155+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=28/part-000.snappy.parquet   PASS   2,587 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.161+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=29/part-000.snappy.parquet   PASS   2,596 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.163+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=30/part-000.snappy.parquet   PASS   2,727 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.165+0000] {subprocess.py:106} INFO -           S3 S3/cdebite/driver_gps_pings/year=2026/month=10/day=31/part-000.snappy.parquet   PASS   2,597 rows, 12 columns; PyArrow 19.0.1.
+[2026-12-24T21:15:28.167+0000] {subprocess.py:106} INFO - Google_Drive                                   Google_Drive/courier_shifts_incentives.xlsx   PASS 1 readable worksheets; Sheet1: 3,472 rows
+[2026-12-24T21:15:28.168+0000] {subprocess.py:106} INFO - Google_Drive                                  Google_Drive/marketing_campaigns_promos.xlsx   PASS     1 readable worksheets; Sheet1: 5 rows
+[2026-12-24T21:15:28.177+0000] {subprocess.py:106} INFO - Google_Drive                             Google_Drive/restuarant_commission_contracts.xlsx   PASS   1 readable worksheets; Sheet1: 240 rows
+[2026-12-24T21:15:28.179+0000] {subprocess.py:106} INFO - Google_Drive                                    Google_Drive/support_refunds_disputes.xlsx   PASS   1 readable worksheets; Sheet1: 662 rows
+[2026-12-24T21:15:28.182+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:15:28.183+0000] {subprocess.py:106} INFO - SUMMARY
+[2026-12-24T21:15:28.185+0000] {subprocess.py:106} INFO - ---------------------------------------------------------------------------
+[2026-12-24T21:15:28.189+0000] {subprocess.py:106} INFO - source        status
+[2026-12-24T21:15:28.195+0000] {subprocess.py:106} INFO - Google_Drive  PASS       4
+[2026-12-24T21:15:28.197+0000] {subprocess.py:106} INFO - S3            PASS      62
+[2026-12-24T21:15:28.199+0000] {subprocess.py:106} INFO - Superbase     PASS      40
+[2026-12-24T21:15:28.200+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:15:28.202+0000] {subprocess.py:106} INFO - Total checks: 106
+[2026-12-24T21:15:28.208+0000] {subprocess.py:106} INFO - Failed checks: 0
+[2026-12-24T21:15:28.209+0000] {subprocess.py:106} INFO - Warnings: 0
+[2026-12-24T21:15:28.211+0000] {subprocess.py:106} INFO - Report saved to: /opt/***/Data_Lake/Bronze/bronze_quality_report.csv
+[2026-12-24T21:15:28.213+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:15:28.214+0000] {subprocess.py:106} INFO - BRONZE VALIDATION COMPLETED WITHOUT FAILURES.
+[2026-12-24T21:15:28.312+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T21:15:28.364+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T21:15:28.366+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=cdebite_data_pipeline, task_id=bronze_quality_check, run_id=manual__2026-12-24T21:14:21.962705+00:00, execution_date=20261224T211421, start_date=20261224T211517, end_date=20261224T211528
+[2026-12-24T21:15:28.513+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T21:15:28.637+0000] {taskinstance.py:3901} INFO - 9 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T21:15:28.644+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

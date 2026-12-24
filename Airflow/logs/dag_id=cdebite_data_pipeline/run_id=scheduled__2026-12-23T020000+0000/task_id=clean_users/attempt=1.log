@@ -1,0 +1,27 @@
+[2026-12-24T21:31:53.167+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T21:31:53.277+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdebite_data_pipeline.clean_users scheduled__2026-12-23T02:00:00+00:00 [queued]>
+[2026-12-24T21:31:53.339+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdebite_data_pipeline.clean_users scheduled__2026-12-23T02:00:00+00:00 [queued]>
+[2026-12-24T21:31:53.342+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T21:31:53.405+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): clean_users> on 2026-12-23 02:00:00+00:00
+[2026-12-24T21:31:53.464+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=1122) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T21:31:53.488+0000] {standard_task_runner.py:72} INFO - Started process 1123 to run task
+[2026-12-24T21:31:53.486+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'cdebite_data_pipeline', 'clean_users', 'scheduled__2026-12-23T02:00:00+00:00', '--job-id', '62', '--raw', '--subdir', 'DAGS_FOLDER/cdebite_data_pipeline.py', '--cfg-path', '/tmp/tmpgajn47ci']
+[2026-12-24T21:31:53.519+0000] {standard_task_runner.py:105} INFO - Job 62: Subtask clean_users
+[2026-12-24T21:31:53.912+0000] {task_command.py:467} INFO - Running <TaskInstance: cdebite_data_pipeline.clean_users scheduled__2026-12-23T02:00:00+00:00 [running]> on host d52627bb689b
+[2026-12-24T21:31:54.636+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='cdebite-data-engineering' AIRFLOW_CTX_DAG_ID='cdebite_data_pipeline' AIRFLOW_CTX_TASK_ID='clean_users' AIRFLOW_CTX_EXECUTION_DATE='2026-12-23T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-23T02:00:00+00:00'
+[2026-12-24T21:31:54.643+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T21:31:54.721+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T21:31:54.723+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python -u /opt/***/Ingestion_Task/Transform/clean_users.py']
+[2026-12-24T21:31:54.754+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T21:32:00.149+0000] {subprocess.py:106} INFO - Reading: users_20261224T213043Z.parquet
+[2026-12-24T21:32:00.423+0000] {subprocess.py:106} INFO - Original records: 2,000
+[2026-12-24T21:32:00.617+0000] {subprocess.py:106} INFO - Clean records: 2,000
+[2026-12-24T21:32:00.623+0000] {subprocess.py:106} INFO - Records removed: 0
+[2026-12-24T21:32:00.629+0000] {subprocess.py:106} INFO - Silver output: /opt/***/Data_Lake/Silver/Superbase/users/users.parquet
+[2026-12-24T21:32:00.636+0000] {subprocess.py:106} INFO - Users Silver transformation completed.
+[2026-12-24T21:32:00.870+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T21:32:00.929+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T21:32:00.931+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=cdebite_data_pipeline, task_id=clean_users, run_id=scheduled__2026-12-23T02:00:00+00:00, execution_date=20261223T020000, start_date=20261224T213153, end_date=20261224T213200
+[2026-12-24T21:32:01.043+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T21:32:01.122+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T21:32:01.128+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

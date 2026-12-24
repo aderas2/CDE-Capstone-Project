@@ -1,0 +1,43 @@
+[2026-12-24T21:32:35.657+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T21:32:35.719+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdebite_data_pipeline.build_fact_driver_gps_pings scheduled__2026-12-23T02:00:00+00:00 [queued]>
+[2026-12-24T21:32:35.755+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdebite_data_pipeline.build_fact_driver_gps_pings scheduled__2026-12-23T02:00:00+00:00 [queued]>
+[2026-12-24T21:32:35.758+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T21:32:35.840+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): build_fact_driver_gps_pings> on 2026-12-23 02:00:00+00:00
+[2026-12-24T21:32:35.879+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'cdebite_data_pipeline', 'build_fact_driver_gps_pings', 'scheduled__2026-12-23T02:00:00+00:00', '--job-id', '80', '--raw', '--subdir', 'DAGS_FOLDER/cdebite_data_pipeline.py', '--cfg-path', '/tmp/tmpbn73ae8k']
+[2026-12-24T21:32:35.885+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=1465) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T21:32:35.898+0000] {standard_task_runner.py:105} INFO - Job 80: Subtask build_fact_driver_gps_pings
+[2026-12-24T21:32:35.899+0000] {standard_task_runner.py:72} INFO - Started process 1481 to run task
+[2026-12-24T21:32:36.095+0000] {task_command.py:467} INFO - Running <TaskInstance: cdebite_data_pipeline.build_fact_driver_gps_pings scheduled__2026-12-23T02:00:00+00:00 [running]> on host d52627bb689b
+[2026-12-24T21:32:36.533+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='cdebite-data-engineering' AIRFLOW_CTX_DAG_ID='cdebite_data_pipeline' AIRFLOW_CTX_TASK_ID='build_fact_driver_gps_pings' AIRFLOW_CTX_EXECUTION_DATE='2026-12-23T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-23T02:00:00+00:00'
+[2026-12-24T21:32:36.536+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T21:32:36.604+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T21:32:36.607+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python -u /opt/***/Ingestion_Task/Transform/build_fact_driver_gps_pings.py']
+[2026-12-24T21:32:36.642+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T21:32:42.375+0000] {subprocess.py:106} INFO - BUILDING GOLD FACT_DRIVER_GPS_PINGS
+[2026-12-24T21:32:42.380+0000] {subprocess.py:106} INFO - ==================================================
+[2026-12-24T21:32:43.395+0000] {subprocess.py:106} INFO - Silver records loaded: 79,241
+[2026-12-24T21:32:45.671+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:45.673+0000] {subprocess.py:106} INFO - FACT_DRIVER_GPS_PINGS SUMMARY
+[2026-12-24T21:32:45.679+0000] {subprocess.py:106} INFO - --------------------------------------------------
+[2026-12-24T21:32:45.700+0000] {subprocess.py:106} INFO - Source records: 79,241
+[2026-12-24T21:32:45.703+0000] {subprocess.py:106} INFO - Gold records: 79,241
+[2026-12-24T21:32:45.710+0000] {subprocess.py:106} INFO - Gold columns: 13
+[2026-12-24T21:32:45.740+0000] {subprocess.py:106} INFO - Unique GPS pings: 79,241
+[2026-12-24T21:32:45.742+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:45.744+0000] {subprocess.py:106} INFO - Courier status distribution:
+[2026-12-24T21:32:45.775+0000] {subprocess.py:106} INFO - courier_status
+[2026-12-24T21:32:45.777+0000] {subprocess.py:106} INFO - delivering    66040
+[2026-12-24T21:32:45.779+0000] {subprocess.py:106} INFO - delivered     13201
+[2026-12-24T21:32:45.780+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:45.782+0000] {subprocess.py:106} INFO - Courier distribution:
+[2026-12-24T21:32:45.794+0000] {subprocess.py:106} INFO - 150
+[2026-12-24T21:32:45.796+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:45.798+0000] {subprocess.py:106} INFO - Gold output: /opt/***/Data_Lake/Gold/S3/Driver_GPS_Pings/fact_driver_gps_pings.parquet
+[2026-12-24T21:32:45.800+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:45.803+0000] {subprocess.py:106} INFO - FACT_DRIVER_GPS_PINGS completed successfully.
+[2026-12-24T21:32:46.135+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T21:32:46.235+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T21:32:46.245+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=cdebite_data_pipeline, task_id=build_fact_driver_gps_pings, run_id=scheduled__2026-12-23T02:00:00+00:00, execution_date=20261223T020000, start_date=20261224T213235, end_date=20261224T213246
+[2026-12-24T21:32:46.335+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T21:32:46.436+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T21:32:46.443+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

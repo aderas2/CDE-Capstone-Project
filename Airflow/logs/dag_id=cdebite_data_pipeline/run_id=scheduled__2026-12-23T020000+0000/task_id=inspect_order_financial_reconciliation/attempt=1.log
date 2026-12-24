@@ -1,0 +1,68 @@
+[2026-12-24T21:32:52.900+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T21:32:52.938+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdebite_data_pipeline.inspect_order_financial_reconciliation scheduled__2026-12-23T02:00:00+00:00 [queued]>
+[2026-12-24T21:32:52.962+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdebite_data_pipeline.inspect_order_financial_reconciliation scheduled__2026-12-23T02:00:00+00:00 [queued]>
+[2026-12-24T21:32:52.963+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T21:32:52.990+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): inspect_order_financial_reconciliation> on 2026-12-23 02:00:00+00:00
+[2026-12-24T21:32:53.005+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'cdebite_data_pipeline', 'inspect_order_financial_reconciliation', 'scheduled__2026-12-23T02:00:00+00:00', '--job-id', '84', '--raw', '--subdir', 'DAGS_FOLDER/cdebite_data_pipeline.py', '--cfg-path', '/tmp/tmpfuwbpvoa']
+[2026-12-24T21:32:53.012+0000] {standard_task_runner.py:105} INFO - Job 84: Subtask inspect_order_financial_reconciliation
+[2026-12-24T21:32:53.013+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=1617) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T21:32:53.015+0000] {standard_task_runner.py:72} INFO - Started process 1619 to run task
+[2026-12-24T21:32:53.110+0000] {task_command.py:467} INFO - Running <TaskInstance: cdebite_data_pipeline.inspect_order_financial_reconciliation scheduled__2026-12-23T02:00:00+00:00 [running]> on host d52627bb689b
+[2026-12-24T21:32:53.308+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='cdebite-data-engineering' AIRFLOW_CTX_DAG_ID='cdebite_data_pipeline' AIRFLOW_CTX_TASK_ID='inspect_order_financial_reconciliation' AIRFLOW_CTX_EXECUTION_DATE='2026-12-23T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-23T02:00:00+00:00'
+[2026-12-24T21:32:53.310+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T21:32:53.337+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T21:32:53.338+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python -u /opt/***/Ingestion_Task/Transform/inspect_order_financial_reconciliation.py']
+[2026-12-24T21:32:53.355+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T21:32:55.936+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:55.938+0000] {subprocess.py:106} INFO - ORDER FINANCIAL RECONCILIATION
+[2026-12-24T21:32:55.940+0000] {subprocess.py:106} INFO - =================================================================
+[2026-12-24T21:32:56.395+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:56.397+0000] {subprocess.py:106} INFO - 1. PAYMENT AGGREGATION
+[2026-12-24T21:32:56.399+0000] {subprocess.py:106} INFO - -----------------------------------------------------------------
+[2026-12-24T21:32:56.575+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:56.581+0000] {subprocess.py:106} INFO - 2. SUCCESSFUL PAYMENT RECONCILIATION
+[2026-12-24T21:32:56.583+0000] {subprocess.py:106} INFO - -----------------------------------------------------------------
+[2026-12-24T21:32:56.588+0000] {subprocess.py:106} INFO - Orders with successful payments: 14,402
+[2026-12-24T21:32:56.590+0000] {subprocess.py:106} INFO - Orders with exactly one successful payment: 14,402
+[2026-12-24T21:32:56.594+0000] {subprocess.py:106} INFO - Orders with multiple successful payments: 0
+[2026-12-24T21:32:56.597+0000] {subprocess.py:106} INFO - Orders without successful payments: 1,098
+[2026-12-24T21:32:56.600+0000] {subprocess.py:106} INFO - Successful payment amounts matching order totals: 14,402
+[2026-12-24T21:32:56.603+0000] {subprocess.py:106} INFO - Successful payment amounts differing from order totals: 1,098
+[2026-12-24T21:32:56.605+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:56.607+0000] {subprocess.py:106} INFO - Successful payment reconciliation by order status:
+[2026-12-24T21:32:56.623+0000] {subprocess.py:106} INFO -               orders  successful_payment_orders  successful_payment_records  successful_payment_amount  order_total
+[2026-12-24T21:32:56.625+0000] {subprocess.py:106} INFO - order_status
+[2026-12-24T21:32:56.628+0000] {subprocess.py:106} INFO - cancelled       1098                          0                         0.0                       0.00     84597.39
+[2026-12-24T21:32:56.629+0000] {subprocess.py:106} INFO - delivered      12402                      12402                     12402.0                  947295.75    947295.75
+[2026-12-24T21:32:56.631+0000] {subprocess.py:106} INFO - picked_up        819                        819                       819.0                   65185.15     65185.15
+[2026-12-24T21:32:56.632+0000] {subprocess.py:106} INFO - placed           437                        437                       437.0                   34022.20     34022.20
+[2026-12-24T21:32:56.635+0000] {subprocess.py:106} INFO - preparing        744                        744                       744.0                   57773.08     57773.08
+[2026-12-24T21:32:56.637+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:56.639+0000] {subprocess.py:106} INFO - 3. FAILED PAYMENT SUMMARY
+[2026-12-24T21:32:56.640+0000] {subprocess.py:106} INFO - -----------------------------------------------------------------
+[2026-12-24T21:32:56.646+0000] {subprocess.py:106} INFO - Failed payment attempts: 2,925.0
+[2026-12-24T21:32:56.649+0000] {subprocess.py:106} INFO - Orders with failed payment attempts: 2,786
+[2026-12-24T21:32:56.651+0000] {subprocess.py:106} INFO - Total failed payment amount: 224,918.28
+[2026-12-24T21:32:56.654+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:56.655+0000] {subprocess.py:106} INFO - 4. REFUND RECONCILIATION
+[2026-12-24T21:32:56.657+0000] {subprocess.py:106} INFO - -----------------------------------------------------------------
+[2026-12-24T21:32:56.660+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:56.662+0000] {subprocess.py:106} INFO - Refund status totals:
+[2026-12-24T21:32:56.668+0000] {subprocess.py:106} INFO -           tickets  unique_orders  refund_amount
+[2026-12-24T21:32:56.671+0000] {subprocess.py:106} INFO - status
+[2026-12-24T21:32:56.672+0000] {subprocess.py:106} INFO - approved      336            336       13592.46
+[2026-12-24T21:32:56.674+0000] {subprocess.py:106} INFO - pending       326            326       13540.63
+[2026-12-24T21:32:56.676+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:56.678+0000] {subprocess.py:106} INFO - 5. ORDER FINANCIAL CONTROL
+[2026-12-24T21:32:56.679+0000] {subprocess.py:106} INFO - -----------------------------------------------------------------
+[2026-12-24T21:32:56.681+0000] {subprocess.py:106} INFO - Orders where total_amount differs from subtotal + delivery fee - discount: 0
+[2026-12-24T21:32:57.206+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:57.209+0000] {subprocess.py:106} INFO - Reconciliation detail saved: /opt/***/Data_Lake/Gold/Integrated_Analytics/order_financial_reconciliation.parquet
+[2026-12-24T21:32:57.211+0000] {subprocess.py:106} INFO - 
+[2026-12-24T21:32:57.213+0000] {subprocess.py:106} INFO - ORDER FINANCIAL RECONCILIATION COMPLETED.
+[2026-12-24T21:32:57.469+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T21:32:57.538+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T21:32:57.541+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=cdebite_data_pipeline, task_id=inspect_order_financial_reconciliation, run_id=scheduled__2026-12-23T02:00:00+00:00, execution_date=20261223T020000, start_date=20261224T213252, end_date=20261224T213257
+[2026-12-24T21:32:57.643+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T21:32:57.739+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T21:32:57.746+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
