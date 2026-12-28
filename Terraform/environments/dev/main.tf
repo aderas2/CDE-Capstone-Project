@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    snowflake = {
-      source  = "snowflakedb/snowflake"
-      version = "2.25.0"
-    }
-  }
-}
-
 
 terraform {
   required_version = ">= 1.10.0"
@@ -53,7 +44,6 @@ provider "snowflake" {
   authenticator = "SNOWFLAKE_JWT"
   private_key   = file(pathexpand("~/.snowflake/terraform_key.p8"))
 }
-
 
 module "snowflake" {
   source = "../../modules/snowflake"
